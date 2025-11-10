@@ -1,0 +1,403 @@
+/* GLOBAL STYLES & RESET */
+:root {
+    --primary-color: #ff5722; /* Əsas Rəng (Nümunədəki Kimi Qırmızı/Narıncı) */
+    --secondary-color: #007bff; /* Mavi/Link Rəngi */
+    --text-color: #333;
+    --light-bg: #f8f8f8;
+    --subscription-bg: #e0f7fa; /* Açıq Mavi Fon */
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-color);
+    background-color: #fff;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 1. HEADER STYLES */
+.header {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 25px;
+}
+
+.main-nav a {
+    font-weight: 600;
+    color: var(--text-color);
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: var(--primary-color);
+}
+
+.social-icons a {
+    margin-left: 15px;
+    color: var(--text-color);
+}
+
+/* 2. CATEGORIES SECTION */
+.categories-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.view-all-btn {
+    color: var(--secondary-color);
+    font-weight: 600;
+    border: 1px solid var(--secondary-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.category-list {
+    display: grid;
+    /* 6 sütunlu grid */
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.category-icon-box {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    /* Rənglər HTML-də inline olaraq verilib */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.category-item span {
+    font-weight: 600;
+    font-size: 14px;
+}
+/* Şəkil və ya ikonlar üçün yer tutucu */
+.category-img {
+    max-width: 60%; 
+    height: auto;
+}
+
+/* 3. RECIPES SECTION */
+.recipes-section {
+    padding: 40px 0 80px 0;
+}
+
+.recipes-title {
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.recipes-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 50px;
+}
+
+.recipe-grid {
+    display: grid;
+    /* 3 sütunlu grid */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.recipe-card {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    transition: transform 0.3s;
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-image-box {
+    position: relative;
+}
+
+.recipe-img {
+    width: 100%;
+    height: 200px; /* Bütün şəkillər üçün hündürlük standartlaşdırılıb */
+    object-fit: cover;
+}
+
+.bookmark-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: #fff;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+.card-content {
+    padding: 15px 20px;
+}
+
+.card-content h4 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.details span {
+    font-size: 13px;
+    color: #999;
+    margin-right: 15px;
+}
+
+.details i {
+    margin-right: 5px;
+}
+
+/* Xüsusi Kartlar (Nümunədəki Banner Kartı) */
+.recipe-banner {
+    background-color: #e0f7fa; /* Açılan Mavi fon */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Məzmunu aşağı yığmaq üçün */
+    text-align: center;
+    padding: 20px;
+}
+.banner-img {
+    max-width: 80%;
+    height: auto;
+    margin: 0 auto 10px;
+}
+.recipe-banner p {
+    font-weight: 600;
+    font-size: 18px;
+    color: #007bff;
+}
+
+/* 4. SUBSCRIPTION SECTION */
+.subscription-section {
+    background-color: var(--subscription-bg); 
+    padding: 60px 0;
+    margin: 60px 0;
+    border-radius: 10px; 
+}
+
+.subscription-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.text-side {
+    max-width: 50%;
+}
+
+.text-side h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.subscribe-form {
+    display: flex;
+    gap: 10px;
+}
+
+.subscribe-form input {
+    padding: 12px 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 300px;
+}
+
+.subscribe-form button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.subscribe-form button:hover {
+    background-color: #e64a19;
+}
+
+
+/* 5. FOOTER */
+.footer {
+    background-color: #333;
+    color: #fff;
+    padding: 30px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.footer-logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.footer-nav ul {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-nav a {
+    color: #ccc;
+    transition: color 0.3s;
+}
+
+.footer-nav a:hover {
+    color: var(--primary-color);
+}
+
+/* RESPONSIVE DESIGN (Media Queries) */
+@media (max-width: 992px) {
+    .recipe-grid {
+        /* Tablet üçün 2 sütun */
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .category-list {
+        /* Tablet üçün 4 sütun */
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .subscription-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .text-side {
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-wrap: wrap;
+    }
+    .main-nav {
+        order: 3;
+        width: 100%;
+        margin-top: 15px;
+    }
+    .main-nav ul {
+        justify-content: center;
+    }
+    .section-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .category-list {
+        /* Kiçik tablet üçün 3 sütun */
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .recipe-grid {
+        /* Kiçik tablet üçün 1 sütun */
+        grid-template-columns: 1fr;
+    }
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .category-list {
+        /* Mobil üçün 2 sütun */
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .category-icon-box {
+        width: 80px;
+        height: 80px;
+    }
+    .subscribe-form {
+        flex-direction: column;
+        align-items: center;
+    }
+    .subscribe-form input,
+    .subscribe-form button {
+        width: 80%;
+    }
+    .recipes-title {
+        font-size: 28px;
+    }
+}
